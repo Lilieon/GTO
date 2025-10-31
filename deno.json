@@ -2,13 +2,15 @@
   "tasks": {
     "dev:server": "deno run --watch --allow-net --allow-read server/main.ts",
     "dev:client": "cd client/angular && npm start",
+    "test:server": "deno test",
+    "test:client": "cd client/angular && npm test",
     "build:client": "cd client/angular && npm run build",
     "start": "deno run server/main.ts"
   },
   "imports": {
     "@shared/": "./shared/",
     "@hono": "jsr:@hono/hono",
-    "@std/": "jsr:@std/"
+    "@std/assert": "jsr:@std/assert"
   },
   "lint": {
     "files": {
