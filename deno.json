@@ -1,0 +1,23 @@
+{
+  "tasks": {
+    "dev:server": "deno run --watch --allow-net --allow-read server/main.ts",
+    "dev:client": "cd client/angular && npm start",
+    "build:client": "cd client/angular && npm run build",
+    "start": "deno run server/main.ts"
+  },
+  "imports": {
+    "@shared/": "./shared/",
+    "@hono": "jsr:@hono/hono",
+    "@std/": "jsr:@std/"
+  },
+  "lint": {
+    "files": {
+      "include": ["server/", "shared/"]
+    }
+  },
+  "fmt": {
+    "files": {
+      "include": ["server/", "shared/"]
+    }
+  }
+}
