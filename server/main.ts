@@ -1,12 +1,7 @@
-// Testing different import approaches
-console.log("Testing imports...");
-
-// Try importing from separate modules
 import { Hono } from "@hono";
 
 export const app = new Hono();
 
-// Routes API
 app.get("/api/health", (c) => {
   return c.json({ status: "ok", timestamp: new Date() });
 });
