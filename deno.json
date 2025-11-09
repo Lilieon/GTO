@@ -1,6 +1,6 @@
 {
   "tasks": {
-    "dev:server": "deno run --watch --allow-net --allow-read server/main.ts",
+    "dev:server": "cd server && deno run --watch --allow-net --allow-read --allow-write --allow-env --env-file --unstable-kv main.ts",
     "dev:client": "cd client/angular && npm start",
     "test:server": "deno test",
     "test:client": "cd client/angular && npm test",
