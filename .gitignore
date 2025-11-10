@@ -24,5 +24,8 @@ yarn-error.log
 .sass-cache/
 /connect.lock
 /coverage
+data/
+
+**/.env
 
 .devcontainer

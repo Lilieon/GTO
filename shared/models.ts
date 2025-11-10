@@ -1,8 +1,6 @@
 export interface Note {
-  id: string;
-  title: string;
+  date: string;
   content: string;
-  tags: string[];
   created: Date;
   modified: Date;
   synced: boolean;
