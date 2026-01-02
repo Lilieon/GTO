@@ -16,7 +16,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@shared/*": ["../shared/*"]
+      "@shared/*": ["../../shared/*"]
     }
   },
   "angularCompilerOptions": {

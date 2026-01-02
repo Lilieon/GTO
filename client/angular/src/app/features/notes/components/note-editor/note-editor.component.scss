@@ -1,0 +1,310 @@
+// Mobile-first responsive design for note editor component
+.note-editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--background-color, #ffffff);
+  color: var(--text-color, #333333);
+}
+
+// Date Navigation Header
+.date-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--header-bg, #f8f9fa);
+  border-bottom: 1px solid var(--border-color, #e1e5eb);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background-color: var(--primary-color, #007bff);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--primary-hover, #0056b3);
+  }
+
+  &:disabled {
+    background-color: var(--disabled-color, #6c757d);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.date-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color, #333333);
+}
+
+.today-button {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  background-color: var(--secondary-color, #6c757d);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--secondary-hover, #5a6268);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 80px);
+  padding: 2rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color, #e1e5eb);
+  border-top: 4px solid var(--primary-color, #007bff);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// Main Content Area
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+  height: calc(100vh - 120px);
+}
+
+// Save Status Indicator
+.save-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0;
+  gap: 0.5rem;
+
+  &.saving {
+    .status-dot {
+      background-color: var(--warning-color, #ffc107);
+      animation: pulse 1.5s infinite;
+    }
+  }
+
+  &.saved {
+    .status-dot {
+      background-color: var(--success-color, #28a745);
+    }
+  }
+
+  &.error {
+    .status-dot {
+      background-color: var(--danger-color, #dc3545);
+    }
+  }
+
+  &.idle {
+    .status-dot {
+      background-color: var(--secondary-color, #6c757d);
+    }
+  }
+}
+
+.status-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+// Milkdown Crepe Editor Styles
+::ng-deep app-milkdown-crepe {
+  flex: 1;
+  border: 1px solid var(--border-color, #e1e5eb);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  .milkdown-crepe-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .milkdown-editor {
+    flex: 1;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding: 1rem;
+    border: none;
+    outline: none;
+    resize: none;
+    overflow-y: auto;
+  }
+
+  .milkdown-toolbar {
+    background-color: var(--toolbar-bg, #f8f9fa);
+    border-bottom: 1px solid var(--border-color, #e1e5eb);
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .milkdown-toolbar button {
+    background: none;
+    border: 1px solid var(--border-color, #e1e5eb);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--primary-color, #007bff);
+      color: white;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .date-navigation {
+    padding: 0.75rem 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .editor-container {
+    padding: 0.5rem;
+    height: calc(100vh - 100px);
+  }
+
+  ::ng-deep app-milkdown-crepe {
+    .milkdown-editor {
+      font-size: 0.8rem;
+      padding: 0.75rem;
+    }
+
+    .milkdown-toolbar {
+      padding: 0.4rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .date-navigation {
+    padding: 0.5rem 0.25rem;
+  }
+
+  h1 {
+    font-size: 1rem;
+  }
+
+  .today-button {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .nav-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .editor-container {
+    padding: 0.25rem;
+    height: calc(100vh - 80px);
+  }
+
+  ::ng-deep app-milkdown-crepe {
+    .milkdown-editor {
+      font-size: 0.75rem;
+      padding: 0.5rem;
+    }
+
+    .milkdown-toolbar {
+      padding: 0.3rem;
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .note-editor-container {
+    --background-color: #1a1a1a;
+    --text-color: #e1e5eb;
+    --header-bg: #2d3748;
+    --border-color: #495057;
+    --toolbar-bg: #2d3748;
+    --preview-bg: #2d3748;
+  }
+}

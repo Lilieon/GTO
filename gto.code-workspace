@@ -1,0 +1,19 @@
+{
+  "folders": [
+    { "path": "." },
+    {
+      "name": "Angular Client",
+      "path": "client/angular"
+    },
+    {
+      "name": "Deno Server",
+      "path": "server"
+    }
+  ],
+  "settings": {
+    "jest.disabledWorkspaceFolders": [
+      "gto",
+      "Deno Server"
+    ]
+  }
+}

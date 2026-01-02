@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 
-import { ApiService } from './api';
+import { NotesService } from '../services/notes.ts';
 
-describe('ApiService', () => {
-  let service: ApiService;
+describe('NotesService', () => {
+  let service: NotesService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientModule],
-      providers: [ApiService]
+      providers: [NotesService]
     });
-    service = TestBed.inject(ApiService);
+    service = TestBed.inject(NotesService);
   });
 
   it('should be created', () => {

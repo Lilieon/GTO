@@ -1,0 +1,78 @@
+<div class="note-editor-container">
+  <!-- Date Navigation Header -->
+  <header class="date-navigation">
+    <button 
+      class="nav-button" 
+      (click)="goToPreviousDay()" 
+      [disabled]="isLoading()"
+      aria-label="Previous day">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6 6" />
+      </svg>
+    </button>
+    
+    <div class="date-display">
+      <h1>{{ formattedDate() }}</h1>
+      @if (!isToday()) {
+        <button 
+              class="today-button" 
+              (click)="goToToday()" 
+              [disabled]="isLoading()">
+          Today
+        </button>
+      }
+    </div>
+    
+    <button 
+          class="nav-button" 
+          (click)="goToNextDay()" 
+          [disabled]="isLoading()"
+          aria-label="Next day">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6 6 6" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading note...</p>
+    </div>
+  }
+
+  <!-- Main Content Area -->
+  @if (!isLoading()) {
+    <main class="editor-container">
+      <!-- Save Status Indicator -->
+      <div class="save-status" [class]="saveStatus()">
+        @switch (saveStatus()) {
+          @case ('saving') {
+            <span class="status-text">Saving...</span>
+            <div class="status-dot saving"></div>
+          }
+          @case ('saved') {
+            <span class="status-text">Saved</span>
+            <div class="status-dot saved"></div>
+          }
+          @case ('error') {
+            <span class="status-text">Error saving</span>
+            <div class="status-dot error"></div>
+          }
+          @case ('idle') {
+            <span class="status-text">Ready</span>
+            <div class="status-dot idle"></div>
+          }
+        }
+      </div>
+
+      <!-- Markdown Editor -->
+      <app-milkdown-crepe 
+            [content]="noteContent()" 
+            (contentChange)="onContentChange($event)"
+            [readonly]="isLoading()">
+      </app-milkdown-crepe>
+    </main>
+  }
+</div>
