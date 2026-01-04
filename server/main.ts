@@ -1,6 +1,8 @@
 import { Hono } from "@hono";
 import { NotesService } from "./services/notes.ts";
+import { TasksService } from "./services/tasks.ts";
 import { initializeNotesRoutes } from "./routes/notes.ts";
+import { initializeTasksRoutes } from "./routes/tasks.ts";
 import { initializeHealthRoute } from "./routes/health.ts";
 
 export const app = new Hono();
@@ -31,10 +33,12 @@ try {
 
 // Initialize services
 const notesService = new NotesService(kv);
+const tasksService = new TasksService(kv);
 
 // Register routes
 app.route("/", initializeHealthRoute())
 app.route("/", initializeNotesRoutes(notesService));
+app.route("/", initializeTasksRoutes(tasksService));
 
 // Only start the server when this file is run directly
 if (import.meta.main) {

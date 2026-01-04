@@ -1,0 +1,89 @@
+<div class="task-list-container">
+  <div class="task-list-header">
+    <h2>Daily Tasks</h2>
+    <div class="header-actions">
+      <div class="date-filter">
+        <input 
+          type="date" 
+          [value]="selectedDate" 
+          (change)="onDateChange($event)"
+          class="date-input"
+        />
+        <button 
+          *ngIf="selectedDate" 
+          (click)="clearDateFilter()" 
+          class="btn-clear"
+        >
+          Show All
+        </button>
+      </div>
+      <a routerLink="/tasks/new" class="btn-primary">
+        + New Task
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Loading tasks...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && tasks.length === 0" class="empty-state">
+    <p>No tasks found{{ selectedDate ? ' for this date' : '' }}.</p>
+    <a routerLink="/tasks/new" class="btn-primary">Create your first task</a>
+  </div>
+
+  <div *ngIf="!loading && tasks.length > 0" class="task-list">
+    <div 
+      *ngFor="let task of tasks" 
+      class="task-item"
+      [class.completed]="task.completed"
+    >
+      <div class="task-checkbox">
+        <input 
+          type="checkbox" 
+          [checked]="task.completed"
+          (change)="toggleTaskCompletion(task)"
+          [id]="'task-' + task.id"
+        />
+      </div>
+      
+      <div class="task-content">
+        <label [for]="'task-' + task.id" class="task-title">
+          {{ task.title }}
+        </label>
+        <p *ngIf="task.description" class="task-description">
+          {{ task.description }}
+        </p>
+        <div class="task-meta">
+          <span *ngIf="task.due" class="task-due">
+            Due: {{ task.due | date:'short' }}
+          </span>
+          <span class="task-calendar">
+            Calendar: {{ task.calendarId }}
+          </span>
+        </div>
+      </div>
+
+      <div class="task-actions">
+        <a 
+          [routerLink]="['/tasks/edit', task.id]" 
+          class="btn-edit"
+          title="Edit task"
+        >
+          Edit
+        </a>
+        <button 
+          (click)="deleteTask(task.id)" 
+          class="btn-delete"
+          title="Delete task"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
